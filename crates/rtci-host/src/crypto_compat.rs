@@ -8,10 +8,18 @@ use crate::error::ErrorKind;
 
 /// Fills `dest` with cryptographically secure random bytes from the active
 /// `rtci` crypto provider.
+///
+/// # Panics
+///
+/// Panics if no crypto provider is initialized or if the CSPRNG fails, so
+/// callers can never silently observe a zeroed buffer.
 pub(crate) fn fill_random(dest: &mut [u8]) {
-  if let Ok(provider) = rtci::crypto::default_provider() {
-    let _ = provider.random().fill(dest);
-  }
+  let provider = rtci::crypto::default_provider()
+    .expect("rtci crypto provider must be initialized for CSPRNG");
+  provider
+    .random()
+    .fill(dest)
+    .expect("CSPRNG failed to fill random buffer");
 }
 
 /// Generates an RSA PKCS#8 v1 DER private key of `modulus_length` bits
@@ -64,5 +72,20 @@ pub(crate) fn generate_rsa_pkcs8_der(
         "An RSA modulus of {other} bits is not supported (2048, 3072 or 4096 are)"
       ),
     )),
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::fill_random;
+
+  #[test]
+  fn fill_random_populates_non_zero_bytes() {
+    let mut buf = [0u8; 32];
+    fill_random(&mut buf);
+    assert!(
+      buf.iter().any(|&b| b != 0),
+      "CSPRNG must fill buffer with random bytes"
+    );
   }
 }

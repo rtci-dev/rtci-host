@@ -17,7 +17,7 @@ that never open a socket, arm a timer or read the clock. `rtci-host` gives each
 - a queue of W3C events (`JsEvent`) for the front end.
 
 It was extracted from the Denext-Deno fork's `ext/webrtc`. Two front ends use
-it: that fork's built-in extension, and [`rtci-ffi`](https://github.com/Brainwires/rtci-ffi), a dynamic library for
+it: that fork's built-in extension, and [`rtci-ffi`](https://github.com/rtci-dev/rtci-ffi), a dynamic library for
 runtimes that load WebRTC through FFI.
 
 ## The gate and the socket factory
@@ -190,7 +190,7 @@ refusal). Each front end maps it to its own error classes.
 
 ## Front end B: rtci-ffi and the Dodo shim
 
-[`rtci-ffi`](https://github.com/Brainwires/rtci-ffi) (crates.io, with prebuilt
+[`rtci-ffi`](https://github.com/rtci-dev/rtci-ffi) (crates.io, with prebuilt
 libraries for each target on its GitHub releases) is `rtci-host` as a dynamic
 library for runtimes that load WebRTC through FFI. Its JavaScript shim, which
 installs the W3C API over it and answers its permission gate from
@@ -201,7 +201,7 @@ it keeps WebRTC within the user's flags but is not a sandbox.
 
 ## Status
 
-Pre-1.0 and not externally audited. Tested with `rtci` 1.5.1.
+Pre-1.0 and not externally audited. Tested with `rtci` 1.6.0.
 
 ## License
 
