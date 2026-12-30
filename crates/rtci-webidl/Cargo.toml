@@ -1,0 +1,13 @@
+[package]
+name = "rtci-webidl"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "W3C WebRTC 1.0 JavaScript WebIDL layer and TypeScript declarations for rtci-host embedders"
+keywords = ["webrtc", "webidl", "rtci", "deno", "dodo"]
+categories = ["network-programming", "multimedia", "web-programming"]
+readme = "README.md"
+exclude = ["tests/w3c/*"]
+
+[dependencies]

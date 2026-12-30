@@ -2,7 +2,7 @@
 resolver = "3"
 
 # `rtci-ffi` (front end B, a dodo-bindgen cdylib) lives in rtci-dev/rtci-ffi.
-members = ["crates/rtci-host"]
+members = ["crates/rtci-host", "crates/rtci-webidl"]
 
 [workspace.package]
 authors = ["Brainwires"]
